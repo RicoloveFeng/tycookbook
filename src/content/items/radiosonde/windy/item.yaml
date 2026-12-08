@@ -1,0 +1,4 @@
+productId: radiosonde
+siteId: windy
+url: https://www.windy.com/
+notes: 在页面菜单中打开「探空」图层即可查看全球实测高空探空廓线。

@@ -1,0 +1,8 @@
+productId: full-disk
+siteId: zoom-earth
+url: https://zoom.earth
+notes: 交互式全球卫星地图，还可以加载实时热带气旋
+images:
+  - src: ./full-disk.png
+    caption: zoom.earth 实时卫星图层视角
+    featured: true

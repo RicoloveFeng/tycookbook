@@ -1,0 +1,71 @@
+---
+import type { SidebarCategoryNode } from '../lib/catalog';
+
+interface Props {
+  nodes: SidebarCategoryNode[];
+  activeType: 'home' | 'category' | 'product' | 'site';
+  activeId?: string;
+}
+
+const { nodes, activeType, activeId } = Astro.props;
+---
+
+{
+  nodes.map((node) => {
+    const hasBody = node.children.length > 0 || node.products.length > 0;
+    const isActiveCategory = activeType === 'category' && activeId === node.id;
+
+    return (
+      <li class="tree-node" data-category-node={node.id}>
+        <div class="tree-row">
+          {hasBody ? (
+            <button
+              type="button"
+              class="tree-toggle"
+              data-tree-toggle={node.id}
+              data-category-name={node.name}
+              aria-expanded="true"
+              aria-label={`折叠 ${node.name}`}
+            >
+              -
+            </button>
+          ) : (
+            <span class="tree-toggle" aria-hidden="true">
+              ·
+            </span>
+          )}
+          <a
+            href={`/categories/${node.id}`}
+            class={`nav-link is-category${isActiveCategory ? ' is-active' : ''}`}
+            aria-current={isActiveCategory ? 'page' : undefined}
+          >
+            <span>{node.name}</span>
+          </a>
+        </div>
+
+        {hasBody && (
+          <ul data-tree-children={node.id}>
+            {node.children.length > 0 && (
+              <Astro.self nodes={node.children} activeType={activeType} activeId={activeId} />
+            )}
+            {node.products.map((product) => {
+              const isActiveProduct = activeType === 'product' && activeId === product.id;
+              return (
+                <li class="tree-node">
+                  <a
+                    href={`/products/${product.id}`}
+                    class={`nav-link${isActiveProduct ? ' is-active' : ''}`}
+                    aria-current={isActiveProduct ? 'page' : undefined}
+                  >
+                    <span>{product.name}</span>
+                    <span class="nav-meta">{product.itemCount}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </li>
+    );
+  })
+}

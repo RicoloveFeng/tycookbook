@@ -1,0 +1,5 @@
+id: synoptic
+name: 天气图与引导机制
+parent: environment
+order: 1
+description: 深层引导气流（DLM）与高空/地面天气分析图，用于判断主导气旋移动的环流形势与副高脊线位置。

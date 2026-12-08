@@ -1,0 +1,5 @@
+id: ai-models
+name: AI 预报模式
+parent: models
+order: 3
+description: AIGEFS、EC AIFS 与 Google DeepMind FNV3 等基于机器学习的全球与集合预报产品。

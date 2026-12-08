@@ -1,0 +1,4 @@
+productId: model-overview
+siteId: tropicaltidbits
+url: https://www.tropicaltidbits.com/storminfo/
+notes: 提供活跃气旋的多模式路径/强度集合图，并附 NHC/JTWC 模型代号对照表（nhc_model_list.txt）。

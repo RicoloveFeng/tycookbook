@@ -1,0 +1,4 @@
+productId: metar
+siteId: flightradar24
+url: https://www.flightradar24.com/data/airports/mmy/weather
+notes: 可查看各机场实时天气与 METAR 实况报文（链接以宫古岛机场 mmy 为例，可按机场代码替换）。

@@ -1,0 +1,4 @@
+productId: wind-shear
+siteId: cimss
+url: https://tropic.ssec.wisc.edu/real-time/windmain.php?&basin=westpac&sat=wgms&prod=shr&zoom=&time=
+notes: CIMSS 西太平洋实时深层垂直风切变（Deep-Layer Wind Shear）分析图。

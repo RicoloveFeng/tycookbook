@@ -1,0 +1,10 @@
+productId: ascat
+siteId: nesdis-star
+url: https://manati.star.nesdis.noaa.gov/datasets/ASCATBStorm.php
+notes: NOAA NESDIS STAR 提供超高分辨率（UHR）ASCAT 热带气旋风场产品，在高风速区可信度更高。
+sections:
+  - uhr
+images:
+  - src: ./uhr.png
+    section: uhr
+    caption: UHR ASCAT-C 超高分辨率海面风速与风矢图

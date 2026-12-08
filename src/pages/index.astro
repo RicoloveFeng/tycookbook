@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCatalog, type CategoryNode } from '../lib/catalog';
+
+const catalog = getCatalog();
+
+function flattenNodes(nodes: CategoryNode[], depth = 0): Array<{ node: CategoryNode; depth: number }> {
+  const rows: Array<{ node: CategoryNode; depth: number }> = [];
+  for (const node of nodes) {
+    rows.push({ node, depth });
+    rows.push(...flattenNodes(node.children, depth + 1));
+  }
+  return rows;
+}
+
+const flatCategories = flattenNodes(catalog.categoryTree);
+---
+
+<BaseLayout title="概览" defaultTab="products" activeType="home">
+  <h1 class="page-title">tycookbook · 热带气旋参考资料索引</h1>
+  <p class="prose-lead">
+    面向台风与热带气旋分析的参考资料结构化索引，支持从「产品分类树」与「数据网站」两个方向交叉检索。
+  </p>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-value">{catalog.categories.length}</div>
+      <div class="stat-label">产品分类</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">{catalog.products.length}</div>
+      <div class="stat-label">资料产品</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">{catalog.sites.length}</div>
+      <div class="stat-label">收录网站</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">{catalog.items.length}</div>
+      <div class="stat-label">产品-网站映射</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">分类目录树</h2>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>分类名称</th>
+            <th>直属产品</th>
+            <th>含子分类产品总数</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            flatCategories.map(({ node, depth }) => (
+              <tr>
+                <td>
+                  <span style={`padding-left: ${depth * 18}px;`}>
+                    {depth > 0 ? '└ ' : ''}
+                    <a href={`/categories/${node.category.id}`}>{node.category.name}</a>
+                  </span>
+                </td>
+                <td>{node.directProductCount}</td>
+                <td>{node.totalProductCount}</td>
+                <td class="muted">{node.category.description ?? '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">资料产品一览</h2>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>产品</th>
+            <th>所属分类</th>
+            <th>子段落</th>
+            <th>收录来源</th>
+            <th>简介</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            catalog.productEntries.map((entry) => (
+              <tr>
+                <td>
+                  <a href={`/products/${entry.product.id}`}>{entry.product.name}</a>
+                </td>
+                <td>
+                  {entry.breadcrumbs.map((cat, idx) => (
+                    <>
+                      {idx > 0 && ' / '}
+                      <a href={`/categories/${cat.id}`}>{cat.name}</a>
+                    </>
+                  ))}
+                </td>
+                <td>
+                  {entry.sections.length > 0 ? (
+                    <span>{entry.sections.map((s) => s.section.id.toUpperCase()).join(' / ')}</span>
+                  ) : (
+                    <span class="muted">—</span>
+                  )}
+                </td>
+                <td>{entry.items.length}</td>
+                <td class="muted">{entry.product.summary ?? '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">收录网站一览</h2>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>网站</th>
+            <th>状态</th>
+            <th>提供产品数</th>
+            <th>标签</th>
+            <th>简介</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            catalog.siteEntries.map((entry) => (
+              <tr>
+                <td>
+                  <a href={`/sites/${entry.site.id}`}>{entry.site.name}</a>
+                </td>
+                <td>
+                  {entry.site.status === 'todo' ? (
+                    <span class="badge-todo">TODO</span>
+                  ) : (
+                    <span class="muted">已收录</span>
+                  )}
+                </td>
+                <td>{entry.items.length}</td>
+                <td>
+                  {entry.site.tags && entry.site.tags.length > 0 ? (
+                    <div class="tag-list">
+                      {entry.site.tags.map((tag) => (
+                        <span class="tag">{tag}</span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span class="muted">—</span>
+                  )}
+                </td>
+                <td class="muted">{entry.site.summary ?? '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

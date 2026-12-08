@@ -1,0 +1,5 @@
+id: observations
+name: 地面与雷达实测
+parent: null
+order: 2
+description: 地面气象站、高空探空、机场 METAR 报文与气象雷达回波及径向风速等实况观测资料。

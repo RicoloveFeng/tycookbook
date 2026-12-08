@@ -1,0 +1,20 @@
+productId: microwave
+siteId: rammb
+url: https://rammb-data.cira.colostate.edu/tc_realtime/
+notes: 在各风暴实时档案中提供 WSF-M1、AMSR2、SSMIS、GMI 等 37 GHz 与 89/91 GHz 亮温（TB）、极化校正亮温（PCT）及彩色合成产品。
+sections:
+  - 37g
+  - 91g
+images:
+  - src: ./wsfm1-37ghz.png
+    section: 37g
+    featured: true
+    caption: WSF-M1 MWI 36.75 GHz NRL False Color 彩色合成云图
+  - src: ./microwave.png
+    section: 91g
+    featured: true
+    caption: GCOM-W1 AMSR2 89.0 GHz 极化校正亮温（PCT）云图
+  - src: ./ssmis-91ghz.png
+    section: 91g
+    featured: true
+    caption: DMSP F17 SSMIS 91.665 GHz 水平极化亮温（H-pol TB）云图

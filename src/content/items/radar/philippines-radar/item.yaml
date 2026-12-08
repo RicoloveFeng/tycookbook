@@ -1,0 +1,6 @@
+productId: radar
+siteId: philippines-radar
+status: todo
+notes: 菲律宾区域气象雷达反射率来源待补充（TODO）。
+sections:
+  - reflectivity

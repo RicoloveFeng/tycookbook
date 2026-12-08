@@ -1,0 +1,5 @@
+id: environment
+name: 环境场与天气图
+parent: null
+order: 3
+description: 深层引导气流、高空与地面天气图、垂直风切变、海温及快速增强（RI）等环境场与诊断资料。

@@ -1,0 +1,11 @@
+productId: microwave
+siteId: cyclonicwx
+url: https://cyclonicwx.com/sat/#microwave
+notes: 提供活跃风暴实时微波过境云图，支持切换 color37 / 37H 与 color89 / color91 / 89H / 91H 产品。
+sections:
+  - 37g
+  - 91g
+images:
+  - src: ./microwave.png
+    section: 91g
+    caption: GCOM-W1 AMSR2 89 GHz color89 RGB 合成云图（叠加静止红外底图）

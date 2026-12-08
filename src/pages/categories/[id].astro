@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCatalog, type CategoryNode, type ProductEntry } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  const catalog = getCatalog();
+  return catalog.categories.map((cat) => ({
+    params: { id: cat.id },
+  }));
+}
+
+const { id } = Astro.params;
+const catalog = getCatalog();
+const node = catalog.categoriesById.get(id!);
+
+if (!node) {
+  throw new Error(`Unknown category id: ${id}`);
+}
+
+function collectDescendantProducts(current: CategoryNode): Array<{ node: CategoryNode; product: ProductEntry }> {
+  const items: Array<{ node: CategoryNode; product: ProductEntry }> = [];
+  for (const child of current.children) {
+    for (const prod of child.products) {
+      items.push({ node: child, product: prod });
+    }
+    items.push(...collectDescendantProducts(child));
+  }
+  return items;
+}
+
+const descendantProducts = collectDescendantProducts(node);
+
+const tocItems = [
+  ...(node.children.length > 0
+    ? [{ id: 'subcategories', label: `子分类（${node.children.length}）` }]
+    : []),
+  ...(node.products.length > 0
+    ? [{ id: 'direct-products', label: `直属产品（${node.products.length}）` }]
+    : []),
+  ...(descendantProducts.length > 0
+    ? [{ id: 'descendant-products', label: `子分类下属产品汇总（${descendantProducts.length}）` }]
+    : []),
+];
+const toc = tocItems.length >= 2 ? tocItems : undefined;
+---
+
+<BaseLayout
+  title={node.category.name}
+  description={node.category.description}
+  defaultTab="products"
+  activeType="category"
+  activeId={node.category.id}
+  toc={toc}
+>
+  <nav class="breadcrumbs" aria-label="面包屑导航">
+    <a href="/">首页</a>
+    {
+      node.breadcrumbs.map((cat, idx) => (
+        <>
+          <span>/</span>
+          {idx === node.breadcrumbs.length - 1 ? (
+            <span>{cat.name}</span>
+          ) : (
+            <a href={`/categories/${cat.id}`}>{cat.name}</a>
+          )}
+        </>
+      ))
+    }
+  </nav>
+
+  <h1 class="page-title">{node.category.name}</h1>
+
+  {
+    node.category.bodyHtml ? (
+      <div class="prose" set:html={node.category.bodyHtml} />
+    ) : (
+      node.category.description && <p class="prose-lead">{node.category.description}</p>
+    )
+  }
+
+  {
+    node.children.length > 0 && (
+      <section class="section" id="subcategories">
+        <h2 class="section-title">子分类（{node.children.length}）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>子分类</th>
+                <th>直属产品</th>
+                <th>总计产品</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              {node.children.map((child) => (
+                <tr>
+                  <td>
+                    <a href={`/categories/${child.category.id}`}>{child.category.name}</a>
+                  </td>
+                  <td>{child.directProductCount}</td>
+                  <td>{child.totalProductCount}</td>
+                  <td class="muted">{child.category.description ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    node.products.length > 0 && (
+      <section class="section" id="direct-products">
+        <h2 class="section-title">直属产品（{node.products.length}）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>产品名称</th>
+                <th>收录站点</th>
+                <th>子段落</th>
+                <th>简介</th>
+              </tr>
+            </thead>
+            <tbody>
+              {node.products.map((entry) => (
+                <tr>
+                  <td>
+                    <a href={`/products/${entry.product.id}`}>{entry.product.name}</a>
+                  </td>
+                  <td>{entry.items.length}</td>
+                  <td>
+                    {entry.sections.length > 0 ? (
+                      <span>{entry.sections.map((s) => s.section.id.toUpperCase()).join(' / ')}</span>
+                    ) : (
+                      <span class="muted">—</span>
+                    )}
+                  </td>
+                  <td class="muted">{entry.product.summary ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    descendantProducts.length > 0 && (
+      <section class="section" id="descendant-products">
+        <h2 class="section-title">子分类下属产品汇总（{descendantProducts.length}）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>所属子分类</th>
+                <th>产品名称</th>
+                <th>收录站点</th>
+                <th>简介</th>
+              </tr>
+            </thead>
+            <tbody>
+              {descendantProducts.map(({ node: subNode, product: entry }) => (
+                <tr>
+                  <td>
+                    <a href={`/categories/${subNode.category.id}`}>{subNode.category.name}</a>
+                  </td>
+                  <td>
+                    <a href={`/products/${entry.product.id}`}>{entry.product.name}</a>
+                  </td>
+                  <td>{entry.items.length}</td>
+                  <td class="muted">{entry.product.summary ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

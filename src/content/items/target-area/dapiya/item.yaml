@@ -1,0 +1,35 @@
+productId: target-area
+siteId: dapiya
+url: https://www.dapiya.cn/satellite/floater/
+notes: 提供活跃热带气旋 VIS / EVIS / IR / WV 机动观测云图动画。
+sections:
+  - vis
+  - true-color
+  - ir
+  - wv
+  - diag
+images:
+  - src: ./vis.png
+    section: vis
+    caption: B03 可见光云图
+  - src: ./evis.png
+    section: vis
+    caption: 可见光增强云图
+  - src: ./pvis.png
+    section: vis
+    caption: 假可见光云图
+  - src: ./true-color.png
+    section: true-color
+    caption: 真彩色云图
+  - src: ./ir.png
+    section: ir
+    caption: B14 红外云图
+  - src: ./awv.png
+    section: wv 
+    caption: 合成水汽云图，使用了多种波段，而非单一波段
+  - src: ./wv.png
+    section: wv 
+    caption: B08 水汽云图
+  - src: ./dias.png 
+    section: diag 
+    caption: 综合诊断。右下角提供了眼区的 WMG 色阶像素数量

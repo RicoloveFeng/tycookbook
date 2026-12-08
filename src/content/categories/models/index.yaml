@@ -1,0 +1,5 @@
+id: models
+name: 数值与 AI 预报模式
+parent: null
+order: 5
+description: JTWC 预报推理中常用的综合模式集合、全球数值模式、热带气旋专用中尺度模式与 AI 气象预报模式。

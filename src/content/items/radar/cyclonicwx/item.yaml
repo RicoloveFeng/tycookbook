@@ -1,0 +1,6 @@
+productId: radar
+siteId: cyclonicwx
+url: https://cyclonicwx.com/storms/
+notes: 在活跃风暴详情页提供近岸多普勒雷达径向风速（Wind Velocity）产品。
+sections:
+  - velocity

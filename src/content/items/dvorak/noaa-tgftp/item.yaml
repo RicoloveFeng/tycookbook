@@ -1,0 +1,9 @@
+productId: dvorak
+siteId: noaa-tgftp
+url: https://tgftp.nws.noaa.gov/
+notes: NWS 原始报文归档目录，按 tp（PGTW / TPPN1x）与 tx（KNES / TXPQ2x）目录按时间排序查阅。
+sections:
+  - id: pgtw
+    url: https://tgftp.nws.noaa.gov/data/raw/tp/?C=M;O=D
+  - id: knes
+    url: https://tgftp.nws.noaa.gov/data/raw/tx/?C=M;O=D

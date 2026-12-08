@@ -1,0 +1,6 @@
+productId: ecmwf-eps
+siteId: easterlywave
+url: https://www.easterlywave.com/typhoon/ensemble/
+notes: 提供当前活跃热带气旋的 EPS 集合成员路径与气压分布图。
+sections:
+  - eps

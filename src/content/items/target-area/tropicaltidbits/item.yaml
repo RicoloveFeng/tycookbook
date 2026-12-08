@@ -1,0 +1,13 @@
+productId: target-area
+siteId: tropicaltidbits
+url: https://www.tropicaltidbits.com/sat/
+notes: 提供全球活跃热带气旋红外（含色调强化与 BD 色阶）目标区云图。
+sections:
+  - ir
+images:
+  - src: ./ir-tt.jpeg
+    section: ir
+    caption: Meteosat-9 Channel 9 红外增强云图（Tropical Tidbits 色阶）
+  - src: ./ir.jpeg
+    section: ir
+    caption: Meteosat-9 Channel 9 BD 色阶红外云图

@@ -1,0 +1,7 @@
+productId: target-area
+siteId: rammb
+url: https://rammb-data.cira.colostate.edu/tc_realtime/
+notes: 在气旋实时档案页中提供 VIS 与 IR 机动云图。
+sections:
+  - vis
+  - ir

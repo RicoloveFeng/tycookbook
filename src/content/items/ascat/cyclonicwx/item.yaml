@@ -1,0 +1,10 @@
+productId: ascat
+siteId: cyclonicwx
+url: https://cyclonicwx.com/sat/#ascat
+notes: 提供各活跃风暴实时 MetOp ASCAT 海面风场与风羽标注图。
+sections:
+  - standard
+images:
+  - src: ./ascat.png
+    section: standard
+    caption: MetOp-B ASCAT 12.5 km 风速与风羽图（叠加 Himawari-9 云图）

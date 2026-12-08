@@ -1,0 +1,4 @@
+productId: weather-charts
+siteId: nmc
+url: https://nmc.cn/publish/observations/china/dm/weatherchart-h500.htm
+notes: 中央气象台 500 hPa 高空等压面实况天气分析图（站内可切换其他高度层与地面图）。

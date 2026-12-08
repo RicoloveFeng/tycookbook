@@ -1,0 +1,8 @@
+productId: full-disk
+siteId: storm-chasers
+url: https://www.storm-chasers.cn/h9-fdlk
+notes: SatHolo 寰全球静止气象卫星渲染引擎出品的 Himawari-9 昼夜全盘图像。
+images:
+  - src: ./full-disk.jpg
+    caption: SatHolo 寰 Himawari-9 全圆盘渲染（@风羽酱-sdk）
+    featured: true

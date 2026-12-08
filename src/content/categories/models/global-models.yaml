@@ -1,0 +1,5 @@
+id: global-models
+name: 全球数值模式
+parent: models
+order: 1
+description: GFS/GEFS、ECMWF/EPS、JGSM 等全球确定性与集合数值预报模式。

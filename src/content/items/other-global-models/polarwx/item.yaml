@@ -1,0 +1,5 @@
+productId: other-global-models
+siteId: polarwx
+url: https://polarwx.com/tropical
+mode: portal
+notes: 提供多模式指导对比入口，可用于辅助查证 NVGI / UKM2 等模式指导。

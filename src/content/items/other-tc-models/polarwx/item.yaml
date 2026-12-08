@@ -1,0 +1,5 @@
+productId: other-tc-models
+siteId: polarwx
+url: https://polarwx.com/tropical
+mode: portal
+notes: 多模式路径与强度对比总览，可参考 COTI 等模型表现。

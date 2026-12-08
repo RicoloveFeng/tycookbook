@@ -1,0 +1,6 @@
+productId: radar
+siteId: hko
+url: https://www.hko.gov.hk/tc/wxinfo/radars/radar_range1.htm
+notes: 香港天文台实时多普勒雷达反射率图像（支持多距离范围切换）。
+sections:
+  - reflectivity

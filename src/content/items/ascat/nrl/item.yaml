@@ -1,0 +1,10 @@
+productId: ascat
+siteId: nrl
+url: https://science.nrlmry.navy.mil/geoips/tcweb4
+notes: NRL TCWeb4 风暴档案页提供 MetOp-B/C ASCAT 填色海面风速叠加图。
+sections:
+  - standard
+images:
+  - src: ./ascat.png
+    section: standard
+    caption: MetOp-C ASCAT 海面风速填色图（叠加 Himawari-9 红外云图）

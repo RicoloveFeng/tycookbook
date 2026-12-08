@@ -1,0 +1,6 @@
+productId: dvorak
+siteId: cwa
+status: todo
+notes: 台湾气象署（CWA）RCTP 德法报文公开检索来源暂未找到（TODO）。
+sections:
+  - rctp

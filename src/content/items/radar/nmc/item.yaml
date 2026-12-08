@@ -1,0 +1,6 @@
+productId: radar
+siteId: nmc
+url: https://nmc.cn/publish/radar/chinaall.html
+notes: 中央气象台官方全国及分省气象雷达反射率拼图。
+sections:
+  - reflectivity

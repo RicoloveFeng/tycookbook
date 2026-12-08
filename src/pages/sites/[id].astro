@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCatalog } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  const catalog = getCatalog();
+  return catalog.sites.map((site) => ({
+    params: { id: site.id },
+  }));
+}
+
+const { id } = Astro.params;
+const catalog = getCatalog();
+const entry = catalog.sitesById.get(id!);
+
+if (!entry) {
+  throw new Error(`Unknown site id: ${id}`);
+}
+
+const { site, categoryGroups } = entry;
+
+const toc =
+  categoryGroups.length >= 2
+    ? categoryGroups.map((group) => ({
+        id: `cat-${group.category.id}`,
+        label: group.breadcrumbs.map((cat) => cat.name).join(' / '),
+      }))
+    : undefined;
+---
+
+<BaseLayout
+  title={site.name}
+  description={site.summary ?? site.name}
+  defaultTab="sites"
+  activeType="site"
+  activeId={site.id}
+  toc={toc}
+>
+  <nav class="breadcrumbs" aria-label="面包屑导航">
+    <a href="/">首页</a>
+    <span>/</span>
+    <span>网站</span>
+    <span>/</span>
+    <span>{site.name}</span>
+  </nav>
+
+  <h1 class="page-title">
+    <span>{site.name}</span>
+    {site.status === 'todo' && <span class="badge-todo">TODO</span>}
+  </h1>
+
+  <div class="site-meta">
+    {
+      site.url ? (
+        <span>
+          官网：
+          <a href={site.url} target="_blank" rel="noopener noreferrer">
+            {site.url} ↗
+          </a>
+        </span>
+      ) : (
+        <span class="muted">官网：链接待补充（TODO）</span>
+      )
+    }
+    {
+      site.tags && site.tags.length > 0 && (
+        <span class="tag-list">
+          {site.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </span>
+      )
+    }
+  </div>
+
+  {
+    site.bodyHtml ? (
+      <div class="prose" set:html={site.bodyHtml} />
+    ) : (
+      site.summary && <p class="prose-lead">{site.summary}</p>
+    )
+  }
+
+  {
+    categoryGroups.map((group) => (
+      <section class="section" id={`cat-${group.category.id}`}>
+        <h2 class="section-title">
+          {group.breadcrumbs.map((cat, idx) => (
+            <>
+              {idx > 0 && ' / '}
+              <a href={`/categories/${cat.id}`}>{cat.name}</a>
+            </>
+          ))}
+        </h2>
+        <ul class="site-product-list">
+          {group.products.map(
+            ({ product, item, isPortal, featuredImages, resolvedSections }) => {
+              const customSectionLinks = resolvedSections.filter(
+                (s) => s.url && s.url !== item.url,
+              );
+              return (
+                <li class="site-product-item">
+                  <div class="site-product-main">
+                    <div class="source-head">
+                      <a href={`/products/${product.id}`} class="source-title">
+                        {product.name}
+                      </a>
+                      {item.status === 'todo' && <span class="badge-todo">TODO</span>}
+                      {(item.url || customSectionLinks.length > 0) && (
+                        <div class="inline-links">
+                          {item.url && (
+                            <a href={item.url} target="_blank" rel="noopener noreferrer">
+                              {customSectionLinks.length > 0 ? '主入口' : '直达'} ↗
+                            </a>
+                          )}
+                          {customSectionLinks.map((sec) => (
+                            <a href={sec.url!} target="_blank" rel="noopener noreferrer">
+                              {sec.name} ↗
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    {item.notes && <p class="source-note">{item.notes}</p>}
+                    {!isPortal && resolvedSections.length > 0 && (
+                      <div class="tag-list">
+                        {resolvedSections.map((sec) => (
+                          <a href={`/products/${product.id}#${sec.id}`} class="tag">
+                            {sec.name}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {!isPortal && item.display !== 'reference' && featuredImages.length > 0 && (
+                    <div class="site-product-thumbs">
+                      {featuredImages.map((img) => {
+                        const imgAlt = img.caption ?? `${site.name} ${product.name}`;
+                        const thumbCaption = [
+                          img.section ? img.section.toUpperCase() : undefined,
+                          img.caption,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ');
+                        const lightboxCaption = [product.name, thumbCaption]
+                          .filter(Boolean)
+                          .join(' · ');
+                        return (
+                          <figure class="site-thumb-figure">
+                            <button
+                              type="button"
+                              class="site-thumb-trigger"
+                              data-lightbox-src={img.src}
+                              data-lightbox-caption={lightboxCaption || undefined}
+                              aria-label={`放大查看：${imgAlt}`}
+                            >
+                              <img
+                                src={img.src}
+                                width={img.width}
+                                height={img.height}
+                                alt={imgAlt}
+                                loading="lazy"
+                                class="site-thumb-img"
+                              />
+                            </button>
+                            {thumbCaption && (
+                              <figcaption class="site-thumb-caption">{thumbCaption}</figcaption>
+                            )}
+                          </figure>
+                        );
+                      })}
+                    </div>
+                  )}
+                </li>
+              );
+            },
+          )}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

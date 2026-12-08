@@ -1,0 +1,4 @@
+productId: steering-flow
+siteId: cimss
+url: https://tropic.ssec.wisc.edu/real-time/dlmmain.php?&basin=westpac&sat=wgms&prod=dlm2&zoom=&time=
+notes: CIMSS 西太平洋实时深层平均引导气流（DLM）分析图。

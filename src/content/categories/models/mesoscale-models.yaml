@@ -1,0 +1,5 @@
+id: mesoscale-models
+name: 热带气旋与中尺度模式
+parent: models
+order: 2
+description: HWRF、HAFS-A 等针对热带气旋内核结构与强度变化的高分辨率专用模式。

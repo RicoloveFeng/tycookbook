@@ -1,0 +1,10 @@
+productId: microwave
+siteId: pettusplots
+url: https://pettusplots.com/tropical
+notes: 提供 NOAA-21 ATMS 88/165 GHz RGB 等多通道微波合成图像。
+sections:
+  - 91g
+images:
+  - src: ./microwave.png
+    section: 91g
+    caption: NOAA-21 ATMS 88/165 GHz RGB 微波合成云图

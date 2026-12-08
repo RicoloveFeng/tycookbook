@@ -1,0 +1,7 @@
+productId: sar
+siteId: nrl
+url: https://science.nrlmry.navy.mil/geoips/tcweb4
+notes: NRL TCWeb4 气旋页面整合 RCM / Sentinel 等 SAR-SPD 海面风速产品。
+images:
+  - src: ./sar.png
+    caption: RCM-1 SAR-SPD 海面风速填色图（叠加 Himawari-9 红外云图）

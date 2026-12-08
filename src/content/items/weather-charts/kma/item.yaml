@@ -1,0 +1,4 @@
+productId: weather-charts
+siteId: kma
+url: https://www.kma.go.kr/nchn/image/chart/analysis-chart.do
+notes: 韩国气象厅东亚地面与高空等压面天气分析图。

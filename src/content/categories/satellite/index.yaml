@@ -1,0 +1,5 @@
+id: satellite
+name: 卫星遥感观测
+parent: null
+order: 1
+description: 静止轨道与极轨卫星观测资料，用于热带气旋云系结构辨识、中心定位与环境场判读。

@@ -1,0 +1,11 @@
+productId: microwave
+siteId: nrl
+url: https://science.nrlmry.navy.mil/geoips/tcweb4
+notes: 覆盖 SSMIS、GMI、AMSR2、WSF-M1 等多颗极轨卫星的 37 GHz 与 89/91 GHz 微波产品（含 color37、color89、PCT 及单极化 TB）。
+sections:
+  - 37g
+  - 91g
+images:
+  - src: ./microwave.png
+    section: 91g
+    caption: GPM GMI 89 GHz color89 RGB 合成云图（清晰显示眼墙与雨带）

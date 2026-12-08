@@ -1,0 +1,5 @@
+id: bulletins
+name: 机构报文与定强
+parent: null
+order: 4
+description: 热带气旋警告与摘要报文、各气象机构人工德沃夏克（Dvorak）分析及客观定强汇总。

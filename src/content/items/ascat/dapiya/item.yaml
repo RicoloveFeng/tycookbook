@@ -1,0 +1,10 @@
+productId: ascat
+siteId: dapiya
+url: https://www.dapiya.cn/satellite/product/
+notes: 提供活跃热带气旋 MetOp ASCAT 12.5 km 海面风羽叠加静轨云图。
+sections:
+  - standard
+images:
+  - src: ./ascat.png
+    section: standard
+    caption: MetOp-B ASCAT Level 2 12.5 km 海面风羽图（叠加静轨云图底图）

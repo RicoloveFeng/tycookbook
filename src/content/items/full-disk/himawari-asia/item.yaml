@@ -1,0 +1,8 @@
+productId: full-disk
+siteId: himawari-asia
+url: https://himawari.asia
+notes: 向日葵全圆盘交互网页，底部带 24 小时时间滑块
+images:
+  - src: ./full-disk.png
+    caption: himawari.asia 全圆盘实时界面
+    featured: true

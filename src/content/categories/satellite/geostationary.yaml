@@ -1,0 +1,5 @@
+id: geostationary
+name: 静轨卫星产品
+parent: satellite
+order: 1
+description: 静止气象卫星（如 Himawari-8/9、GOES、GK2A 等）提供的连续全圆盘与机动观测数据。

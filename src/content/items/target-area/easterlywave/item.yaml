@@ -1,0 +1,13 @@
+productId: target-area
+siteId: easterlywave
+url: https://www.easterlywave.com/
+notes: 提供目标气旋 VIS / IR / WV 及四格综合诊断（DIAG）视图。
+sections:
+  - vis
+  - ir
+  - wv
+  - diag
+images:
+  - src: ./diag.png
+    section: diag
+    caption: 四格综合诊断视图（IR / EIR-BD / WV / 诊断叠加）

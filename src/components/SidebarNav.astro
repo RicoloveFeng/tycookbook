@@ -1,0 +1,217 @@
+---
+import type { SidebarCategoryNode, SidebarSiteItem } from '../lib/catalog';
+import SidebarTreeNodes from './SidebarTreeNodes.astro';
+
+export type NavTab = 'products' | 'sites';
+
+interface Props {
+  categoryTree: SidebarCategoryNode[];
+  sites: SidebarSiteItem[];
+  defaultTab: NavTab;
+  activeType: 'home' | 'category' | 'product' | 'site';
+  activeId?: string;
+}
+
+const { categoryTree, sites, defaultTab, activeType, activeId } = Astro.props;
+
+function collectAncestorIds(
+  nodes: SidebarCategoryNode[],
+  type: Props['activeType'],
+  id?: string,
+): Set<string> {
+  const result = new Set<string>();
+  if (!id || (type !== 'category' && type !== 'product')) {
+    return result;
+  }
+
+  const walk = (node: SidebarCategoryNode, trail: string[]): boolean => {
+    const currentTrail = [...trail, node.id];
+    if (type === 'category' && node.id === id) {
+      for (const item of currentTrail) result.add(item);
+      return true;
+    }
+    if (type === 'product' && node.products.some((product) => product.id === id)) {
+      for (const item of currentTrail) result.add(item);
+      return true;
+    }
+    for (const child of node.children) {
+      if (walk(child, currentTrail)) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  for (const root of nodes) {
+    walk(root, []);
+  }
+  return result;
+}
+
+const activeAncestors = [...collectAncestorIds(categoryTree, activeType, activeId)];
+---
+
+<div
+  class="sidebar-nav"
+  data-sidebar-nav
+  data-default-tab={defaultTab}
+  data-active-ancestors={JSON.stringify(activeAncestors)}
+>
+  <div class="tab-switcher" role="tablist" aria-label="导航维度切换">
+    <button
+      type="button"
+      role="tab"
+      data-tab-btn="products"
+      aria-selected={defaultTab === 'products' ? 'true' : 'false'}
+      class={`tab-btn${defaultTab === 'products' ? ' is-active' : ''}`}
+    >
+      产品
+    </button>
+    <button
+      type="button"
+      role="tab"
+      data-tab-btn="sites"
+      aria-selected={defaultTab === 'sites' ? 'true' : 'false'}
+      class={`tab-btn${defaultTab === 'sites' ? ' is-active' : ''}`}
+    >
+      网站 ({sites.length})
+    </button>
+  </div>
+
+  <nav
+    data-tab-panel="products"
+    aria-label="产品分类树"
+    style="margin-top: 10px;"
+    hidden={defaultTab !== 'products'}
+  >
+    <ul class="nav-tree">
+      <SidebarTreeNodes nodes={categoryTree} activeType={activeType} activeId={activeId} />
+    </ul>
+  </nav>
+
+  <nav
+    data-tab-panel="sites"
+    aria-label="数据网站列表"
+    style="margin-top: 10px;"
+    hidden={defaultTab !== 'sites'}
+  >
+    <ul class="site-nav-list">
+      {
+        sites.map((site) => {
+          const isActiveSite = activeType === 'site' && activeId === site.id;
+          return (
+            <li class="tree-node">
+              <a
+                href={`/sites/${site.id}`}
+                class={`nav-link${isActiveSite ? ' is-active' : ''}`}
+                aria-current={isActiveSite ? 'page' : undefined}
+              >
+                <span>{site.name}</span>
+                <span class="nav-meta">{site.status === 'todo' ? 'TODO' : site.itemCount}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+
+  <script is:inline>
+    (function () {
+      const STORAGE_KEY = 'tycookbook:collapsed-categories';
+      const scriptEl = document.currentScript;
+      const root =
+        (scriptEl && scriptEl.closest('[data-sidebar-nav]')) ||
+        document.querySelector('[data-sidebar-nav]');
+      if (!root) return;
+
+      const tabButtons = Array.from(root.querySelectorAll('[data-tab-btn]'));
+      const tabPanels = Array.from(root.querySelectorAll('[data-tab-panel]'));
+
+      const setTab = (nextTab) => {
+        for (const btn of tabButtons) {
+          const isActive = btn.getAttribute('data-tab-btn') === nextTab;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        for (const panel of tabPanels) {
+          const isMatch = panel.getAttribute('data-tab-panel') === nextTab;
+          panel.hidden = !isMatch;
+        }
+      };
+
+      for (const btn of tabButtons) {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab-btn');
+          if (target) setTab(target);
+        });
+      }
+
+      let activeAncestors = new Set();
+      try {
+        const rawAncestors = root.getAttribute('data-active-ancestors');
+        if (rawAncestors) {
+          const parsed = JSON.parse(rawAncestors);
+          if (Array.isArray(parsed)) {
+            activeAncestors = new Set(parsed.filter((id) => typeof id === 'string'));
+          }
+        }
+      } catch {
+        // ignore parse issues
+      }
+
+      const collapsedIds = new Set();
+      try {
+        const raw = window.sessionStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (const id of parsed) {
+              if (typeof id === 'string' && !activeAncestors.has(id)) {
+                collapsedIds.add(id);
+              }
+            }
+          }
+        }
+      } catch {
+        // ignore storage access issues
+      }
+
+      const applyCollapseState = (categoryId, isCollapsed) => {
+        const toggle = root.querySelector(`[data-tree-toggle="${CSS.escape(categoryId)}"]`);
+        const children = root.querySelector(`[data-tree-children="${CSS.escape(categoryId)}"]`);
+        if (!toggle || !children) return;
+        const name = toggle.getAttribute('data-category-name') || categoryId;
+        toggle.textContent = isCollapsed ? '+' : '-';
+        toggle.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+        toggle.setAttribute('aria-label', isCollapsed ? `展开 ${name}` : `折叠 ${name}`);
+        children.hidden = isCollapsed;
+      };
+
+      for (const id of collapsedIds) {
+        applyCollapseState(id, true);
+      }
+
+      root.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target.closest('[data-tree-toggle]') : null;
+        if (!target) return;
+        const categoryId = target.getAttribute('data-tree-toggle');
+        if (!categoryId) return;
+
+        const nextCollapsed = !collapsedIds.has(categoryId);
+        if (nextCollapsed) {
+          collapsedIds.add(categoryId);
+        } else {
+          collapsedIds.delete(categoryId);
+        }
+        applyCollapseState(categoryId, nextCollapsed);
+
+        try {
+          window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(collapsedIds)));
+        } catch {
+          // ignore storage access issues
+        }
+      });
+    })();
+  </script>
+</div>

@@ -1,0 +1,6 @@
+productId: radar
+siteId: windy
+url: https://www.windy.com/
+notes: 提供全球气象雷达反射率拼接图层，适合快速浏览台风大尺度降水回波。
+sections:
+  - reflectivity

@@ -1,0 +1,6 @@
+productId: radar
+siteId: zoom-earth
+url: https://zoom.earth/
+notes: 交互式全球地图集成全球雷达反射率图层，支持与卫星云图叠加查看。
+sections:
+  - reflectivity

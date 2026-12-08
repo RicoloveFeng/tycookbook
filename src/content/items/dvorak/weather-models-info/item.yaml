@@ -1,0 +1,6 @@
+productId: dvorak
+siteId: weather-models-info
+url: https://weather-models.info/latest/dvorak_jma/index.html
+notes: 将 JMA BUFR 德法报文解码整理为直观表格（进入后点击「データはこちらから閲覧可能です」查看）。
+sections:
+  - rjtd

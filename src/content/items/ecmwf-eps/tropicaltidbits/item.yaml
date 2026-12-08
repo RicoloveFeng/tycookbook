@@ -1,0 +1,6 @@
+productId: ecmwf-eps
+siteId: tropicaltidbits
+url: https://www.tropicaltidbits.com/analysis/models/?model=ecmwf&region=wpac
+notes: 提供西太平洋 ECMWF 确定性模式高空环流与气压预报图。
+sections:
+  - ecmwf

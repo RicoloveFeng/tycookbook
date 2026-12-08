@@ -1,0 +1,6 @@
+productId: ecmwf-eps
+siteId: dapiya
+url: https://data.dapiya.cn/satellite/data/eps_ens_0p25_eas.png
+notes: 提供东亚/西太区域 EPS 0.25° 集合成员路径预报图。
+sections:
+  - eps

@@ -1,0 +1,6 @@
+productId: dvorak
+siteId: noaa-ospo
+url: https://www.ospo.noaa.gov/Products/ocean/tropical/bulletins.html
+notes: NOAA OSPO 官方热带气旋报文页，提供 KNES（TXPQ2x）卫星分析（2026 年 9 月起已停发西太分析报文）。
+sections:
+  - knes

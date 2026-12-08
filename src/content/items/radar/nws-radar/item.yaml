@@ -1,0 +1,6 @@
+productId: radar
+siteId: nws-radar
+url: https://radar.weather.gov/station/PGUA/velocity/standard
+notes: 美国 NWS 多普勒雷达基数据（以关岛 PGUA 站径向速度为例，可切换其他站点）。
+sections:
+  - velocity

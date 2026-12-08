@@ -1,0 +1,8 @@
+productId: target-area
+siteId: cyclonicwx
+url: https://www.cyclonicwx.com/
+notes: 活跃风暴详情内提供 VIS、IR 与 WV 机动观测通道。
+sections:
+  - vis
+  - ir
+  - wv

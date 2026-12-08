@@ -1,0 +1,4 @@
+productId: weather-charts
+siteId: jma
+url: https://www.jma.go.jp/bosai/weather_map/
+notes: 日本气象厅东亚及西太实时地面天气图。

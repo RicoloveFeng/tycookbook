@@ -1,0 +1,15 @@
+productId: microwave
+siteId: dapiya
+url: https://www.dapiya.cn/satellite/product/
+notes: 提供风云三号（如 FY-3H MWRI）89 GHz 水平极化亮温（89H TB）与极化校正亮温（89PCT）过境云图。
+sections:
+  - 91g
+images:
+  - src: ./fy3h-89h.png
+    section: 91g
+    featured: true
+    caption: FY-3H MWRI 89 GHz 水平极化亮温（89H TB）云图
+  - src: ./f73h-89h-pct.png
+    section: 91g
+    featured: true
+    caption: FY-3H MWRI 89 GHz 极化校正亮温（89PCT）云图

@@ -1,0 +1,9 @@
+productId: upper-wind
+siteId: cimss
+url: https://tropic.ssec.wisc.edu/real-time/windmain.php?&basin=westpac&sat=wgms&prod=wvir&zoom=&time=
+notes: 提供西太平洋高层风场（WVIR）及 Meso-AMV 大气运动矢量产品。
+sections:
+  - id: upper-wind
+    url: https://tropic.ssec.wisc.edu/real-time/windmain.php?&basin=westpac&sat=wgms&prod=wvir&zoom=&time=
+  - id: amv
+    url: https://tropic.ssec.wisc.edu/real-time/mesoamv/mesoamv.html

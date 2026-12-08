@@ -1,0 +1,5 @@
+id: env-assessment
+name: 强度环境与诊断
+parent: environment
+order: 2
+description: 垂直风切变（VWS）、海表温度（SST）、高层出流、干空气及快速增强（RI）客观评估资料。

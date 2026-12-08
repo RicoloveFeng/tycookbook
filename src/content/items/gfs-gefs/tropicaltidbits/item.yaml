@@ -1,0 +1,6 @@
+productId: gfs-gefs
+siteId: tropicaltidbits
+url: https://www.tropicaltidbits.com/analysis/models/?model=gfs&region=wpac&pkg=mslp_pcpn_frzn
+notes: 提供西太平洋及各海区 GFS 确定性模式逐时效降水、海平面气压与环流图。
+sections:
+  - gfs

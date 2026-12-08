@@ -1,0 +1,6 @@
+productId: dvorak
+siteId: jma
+url: https://www.wis-jma.go.jp/d/o/RJTD/BUFR/Satellite(Himawari)/SAREP/
+notes: JMA WIS 数据目录提供 RJTD 原始 IUCC10（BUFR 格式）SAREP 德法报文下载。
+sections:
+  - rjtd

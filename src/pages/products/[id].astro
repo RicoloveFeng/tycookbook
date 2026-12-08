@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCatalog } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  const catalog = getCatalog();
+  return catalog.products.map((prod) => ({
+    params: { id: prod.id },
+  }));
+}
+
+const { id } = Astro.params;
+const catalog = getCatalog();
+const entry = catalog.productsById.get(id!);
+
+if (!entry) {
+  throw new Error(`Unknown product id: ${id}`);
+}
+
+const {
+  product,
+  breadcrumbs,
+  sections,
+  featuredImages,
+  otherSources,
+  portalItems,
+} = entry;
+
+const toc =
+  sections.length > 0
+    ? [
+        ...sections.map((sec) => ({ id: sec.section.id, label: sec.section.name })),
+        ...(portalItems.length > 0 ? [{ id: 'other-sites', label: '其他参考站点' }] : []),
+      ]
+    : undefined;
+---
+
+<BaseLayout
+  title={product.name}
+  description={product.summary ?? product.name}
+  defaultTab="products"
+  activeType="product"
+  activeId={product.id}
+  toc={toc}
+>
+  <nav class="breadcrumbs" aria-label="面包屑导航">
+    <a href="/">首页</a>
+    {
+      breadcrumbs.map((cat) => (
+        <>
+          <span>/</span>
+          <a href={`/categories/${cat.id}`}>{cat.name}</a>
+        </>
+      ))
+    }
+    <span>/</span>
+    <span>{product.name}</span>
+  </nav>
+
+  <h1 class="page-title">{product.name}</h1>
+
+  {
+    product.bodyHtml ? (
+      <div class="prose" set:html={product.bodyHtml} />
+    ) : (
+      product.summary && <p class="prose-lead">{product.summary}</p>
+    )
+  }
+
+  {
+    sections.length > 0 ? (
+      sections.map((sec) => (
+        <section class="section" id={sec.section.id}>
+          <h2 class="section-title">{sec.section.name}</h2>
+          {sec.descriptionHtml && <div class="prose section-lead" set:html={sec.descriptionHtml} />}
+
+          {sec.featuredImages.length > 0 ? (
+            <div class="gallery-grid">
+              {sec.featuredImages.map((img) => {
+                const imgAlt = img.caption ?? `${img.site?.name ?? ''} ${product.name}`.trim();
+                const lightboxCaption = [img.site?.name, img.caption].filter(Boolean).join(' · ');
+                return (
+                  <article class="gallery-card">
+                    <button
+                      type="button"
+                      class="gallery-media gallery-trigger"
+                      data-lightbox-src={img.src}
+                      data-lightbox-caption={lightboxCaption || undefined}
+                      aria-label={`放大查看：${imgAlt}`}
+                    >
+                      <img
+                        src={img.src}
+                        width={img.width}
+                        height={img.height}
+                        alt={imgAlt}
+                        loading="lazy"
+                        class="gallery-img"
+                      />
+                    </button>
+                    <div class="gallery-card-body">
+                      <div class="gallery-card-head">
+                        {img.site ? (
+                          <a href={`/sites/${img.site.id}`} class="gallery-site-link">
+                            {img.site.name}
+                          </a>
+                        ) : (
+                          <span class="gallery-site-link">示例</span>
+                        )}
+                        {img.targetUrl && (
+                          <a href={img.targetUrl} target="_blank" rel="noopener noreferrer">
+                            直达 ↗
+                          </a>
+                        )}
+                      </div>
+                      {img.caption && <p class="card-note">{img.caption}</p>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div class="todo-slot">
+              <span class="badge-todo">TODO</span>
+              <span>{sec.section.emptyImageTodo ?? `待补充 ${sec.section.name} 精选示例图`}</span>
+            </div>
+          )}
+
+          {sec.otherSources.length > 0 && (
+            <div class="ref-block">
+              <h3 class="sub-label">其他参考来源</h3>
+              <div class="data-table-wrap">
+                <table class="data-table compact-table">
+                  <thead>
+                    <tr>
+                      <th>站点</th>
+                      <th>网址</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sec.otherSources.map((row) => (
+                      <tr>
+                        <td>
+                          <a href={`/sites/${row.site.id}`}>{row.site.name}</a>
+                        </td>
+                        <td>
+                          {row.url ? (
+                            <a href={row.url} target="_blank" rel="noopener noreferrer">
+                              {row.url} ↗
+                            </a>
+                          ) : (
+                            <span class="badge-todo">TODO</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </section>
+      ))
+    ) : (
+      <>
+        <section class="section">
+          <h2 class="section-title">精选产品图</h2>
+          {featuredImages.length > 0 ? (
+            <div class="gallery-grid">
+              {featuredImages.map((img) => {
+                const imgAlt = img.caption ?? `${img.site?.name ?? ''} ${product.name}`.trim();
+                const lightboxCaption = [img.site?.name, img.caption].filter(Boolean).join(' · ');
+                return (
+                  <article class="gallery-card">
+                    <button
+                      type="button"
+                      class="gallery-media gallery-trigger"
+                      data-lightbox-src={img.src}
+                      data-lightbox-caption={lightboxCaption || undefined}
+                      aria-label={`放大查看：${imgAlt}`}
+                    >
+                      <img
+                        src={img.src}
+                        width={img.width}
+                        height={img.height}
+                        alt={imgAlt}
+                        loading="lazy"
+                        class="gallery-img"
+                      />
+                    </button>
+                    <div class="gallery-card-body">
+                      <div class="gallery-card-head">
+                        {img.site ? (
+                          <a href={`/sites/${img.site.id}`} class="gallery-site-link">
+                            {img.site.name}
+                          </a>
+                        ) : (
+                          <span class="gallery-site-link">示例</span>
+                        )}
+                        {img.targetUrl && (
+                          <a href={img.targetUrl} target="_blank" rel="noopener noreferrer">
+                            直达 ↗
+                          </a>
+                        )}
+                      </div>
+                      {img.caption && <p class="card-note">{img.caption}</p>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div class="todo-slot">
+              <span class="badge-todo">TODO</span>
+              <span>待补充精选示例图</span>
+            </div>
+          )}
+        </section>
+
+        {otherSources.length > 0 && (
+          <section class="section">
+            <h2 class="section-title">其他参考来源</h2>
+            <div class="data-table-wrap">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>站点</th>
+                    <th>网址</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {otherSources.map((row) => (
+                    <tr>
+                      <td>
+                        <a href={`/sites/${row.site.id}`}>{row.site.name}</a>
+                      </td>
+                      <td>
+                        {row.url ? (
+                          <a href={row.url} target="_blank" rel="noopener noreferrer">
+                            {row.url} ↗
+                          </a>
+                        ) : (
+                          <span class="badge-todo">TODO</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+      </>
+    )
+  }
+
+  {
+    portalItems.length > 0 && (
+      <section class="section" id="other-sites">
+        <h2 class="section-title">其他参考站点</h2>
+        <ul class="portal-list">
+          {portalItems.map(({ item, site }) => (
+            <li class="portal-item">
+              <div class="source-head">
+                <a href={`/sites/${site.id}`} class="source-title">
+                  {site.name}
+                </a>
+                {item.url && (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    前往 ↗
+                  </a>
+                )}
+              </div>
+              {item.notes && <p class="source-note">{item.notes}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

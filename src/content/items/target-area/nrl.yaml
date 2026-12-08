@@ -1,0 +1,5 @@
+productId: target-area
+siteId: nrl
+url: https://science.nrlmry.navy.mil/geoips/tcweb4
+mode: portal
+notes: 提供绝大多数云图，但是受限于网络连接问题，建议从其他源获取云图。

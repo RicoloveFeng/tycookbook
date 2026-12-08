@@ -1,0 +1,287 @@
+---
+import SidebarNav, { type NavTab } from '../components/SidebarNav.astro';
+import { getCatalog } from '../lib/catalog';
+import '../styles/global.css';
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  defaultTab?: NavTab;
+  activeType?: 'home' | 'category' | 'product' | 'site';
+  activeId?: string;
+  toc?: TocItem[];
+}
+
+const {
+  title,
+  description = 'tycookbook 热带气旋参考资料索引（PoC）',
+  defaultTab = 'products',
+  activeType = 'home',
+  activeId,
+  toc,
+} = Astro.props;
+
+const catalog = getCatalog();
+const hasToc = Boolean(toc && toc.length >= 2);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · tycookbook</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <div class={`app-shell${hasToc ? ' has-toc' : ''}`}>
+      <aside class="sidebar">
+        <div class="brand">
+          <a href="/" class="brand-title">tycookbook</a>
+          <p class="brand-sub">热带气旋资料产品与站点索引</p>
+        </div>
+        <SidebarNav
+          categoryTree={catalog.sidebar.categoryTree}
+          sites={catalog.sidebar.sites}
+          defaultTab={defaultTab}
+          activeType={activeType}
+          activeId={activeId}
+        />
+      </aside>
+      <main class="main-content">
+        <slot />
+      </main>
+      {
+        hasToc && toc && (
+          <aside class="toc-sidebar" aria-label="本页目录">
+            <nav class="toc-nav" data-toc-nav>
+              <div class="toc-title">本页目录</div>
+              <ul class="toc-list">
+                {toc.map((item, idx) => (
+                  <li class="toc-item">
+                    <a
+                      href={`#${item.id}`}
+                      class={`toc-link${idx === 0 ? ' is-active' : ''}`}
+                      data-toc-link={item.id}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <script is:inline>
+              (function () {
+                const scriptEl = document.currentScript;
+                const aside = scriptEl && scriptEl.parentElement;
+                const nav = aside && aside.querySelector('[data-toc-nav]');
+                if (!nav) return;
+
+                const links = Array.from(nav.querySelectorAll('[data-toc-link]'));
+                const entries = links
+                  .map((link) => {
+                    const id = link.getAttribute('data-toc-link');
+                    const target = id ? document.getElementById(id) : null;
+                    return id && target ? { id, link, target } : null;
+                  })
+                  .filter(Boolean);
+
+                if (entries.length === 0) return;
+
+                let currentId = '';
+                const setActive = (id) => {
+                  if (id === currentId) return;
+                  currentId = id;
+                  for (const entry of entries) {
+                    entry.link.classList.toggle('is-active', entry.id === id);
+                  }
+                };
+
+                const updateActiveFromScroll = () => {
+                  const atBottom =
+                    window.scrollY > 0 &&
+                    window.scrollY + window.innerHeight >=
+                      document.documentElement.scrollHeight - 4;
+                  if (atBottom) {
+                    setActive(entries[entries.length - 1].id);
+                    return;
+                  }
+
+                  let active = entries[0];
+                  for (const entry of entries) {
+                    if (entry.target.getBoundingClientRect().top <= 110) {
+                      active = entry;
+                    } else {
+                      break;
+                    }
+                  }
+                  setActive(active.id);
+                };
+
+                let ticking = false;
+                const scheduleUpdate = () => {
+                  if (ticking) return;
+                  ticking = true;
+                  window.requestAnimationFrame(() => {
+                    ticking = false;
+                    updateActiveFromScroll();
+                  });
+                };
+
+                for (const entry of entries) {
+                  entry.link.addEventListener('click', () => {
+                    setActive(entry.id);
+                  });
+                }
+
+                window.addEventListener('scroll', scheduleUpdate, { passive: true });
+                window.addEventListener('resize', scheduleUpdate, { passive: true });
+                window.addEventListener('hashchange', () => {
+                  const hashId = window.location.hash.replace(/^#/, '');
+                  if (entries.some((e) => e.id === hashId)) {
+                    setActive(hashId);
+                  } else {
+                    updateActiveFromScroll();
+                  }
+                });
+
+                const observer =
+                  typeof IntersectionObserver !== 'undefined'
+                    ? new IntersectionObserver(scheduleUpdate, {
+                        rootMargin: '-24px 0px -70% 0px',
+                        threshold: [0, 1],
+                      })
+                    : null;
+                if (observer) {
+                  for (const entry of entries) {
+                    observer.observe(entry.target);
+                  }
+                }
+
+                const initialHash = window.location.hash.replace(/^#/, '');
+                if (entries.some((e) => e.id === initialHash)) {
+                  setActive(initialHash);
+                } else {
+                  updateActiveFromScroll();
+                }
+              })();
+            </script>
+          </aside>
+        )
+      }
+    </div>
+
+    <dialog class="lightbox-dialog" data-lightbox aria-modal="true" aria-label="图片放大预览">
+      <button
+        type="button"
+        class="lightbox-close"
+        data-lightbox-close
+        aria-label="关闭放大预览"
+      >
+        ×
+      </button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" data-lightbox-modal-img alt="" />
+        <figcaption class="lightbox-caption" data-lightbox-modal-caption hidden></figcaption>
+      </figure>
+    </dialog>
+
+    <script is:inline>
+      (function () {
+        const dialog = document.querySelector('[data-lightbox]');
+        if (!(dialog instanceof HTMLDialogElement)) return;
+
+        const imgEl = dialog.querySelector('[data-lightbox-modal-img]');
+        const captionEl = dialog.querySelector('[data-lightbox-modal-caption]');
+        const closeBtn = dialog.querySelector('[data-lightbox-close]');
+        if (!(imgEl instanceof HTMLImageElement) || !(captionEl instanceof HTMLElement)) return;
+
+        let lastTrigger = null;
+
+        const cleanupLightbox = () => {
+          document.documentElement.style.overflow = '';
+          imgEl.removeAttribute('src');
+          imgEl.alt = '';
+          captionEl.textContent = '';
+          captionEl.hidden = true;
+          if (lastTrigger && document.contains(lastTrigger)) {
+            lastTrigger.focus({ preventScroll: true });
+          }
+          lastTrigger = null;
+        };
+
+        const openLightbox = (src, alt, caption, trigger) => {
+          lastTrigger = trigger instanceof HTMLElement ? trigger : null;
+          imgEl.src = src;
+          imgEl.alt = alt || '';
+
+          const cleanCaption = (caption || '').trim();
+          if (cleanCaption) {
+            captionEl.textContent = cleanCaption;
+            captionEl.hidden = false;
+          } else {
+            captionEl.textContent = '';
+            captionEl.hidden = true;
+          }
+
+          document.documentElement.style.overflow = 'hidden';
+          if (!dialog.open) {
+            dialog.showModal();
+          }
+        };
+
+        const closeLightbox = () => {
+          if (dialog.open) {
+            dialog.close();
+          }
+          cleanupLightbox();
+        };
+
+        document.addEventListener('click', (event) => {
+          const trigger =
+            event.target instanceof Element
+              ? event.target.closest('[data-lightbox-src]')
+              : null;
+          if (!trigger) return;
+
+          const src = trigger.getAttribute('data-lightbox-src');
+          if (!src) return;
+
+          const childImg = trigger.querySelector('img');
+          const alt =
+            trigger.getAttribute('data-lightbox-alt') ||
+            (childImg ? childImg.getAttribute('alt') : '') ||
+            '';
+          const caption = trigger.getAttribute('data-lightbox-caption') || '';
+
+          openLightbox(src, alt, caption, trigger);
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', closeLightbox);
+        }
+
+        dialog.addEventListener('click', (event) => {
+          if (
+            event.target instanceof Element &&
+            !event.target.closest('[data-lightbox-modal-img], [data-lightbox-modal-caption]')
+          ) {
+            closeLightbox();
+          }
+        });
+
+        dialog.addEventListener('cancel', (event) => {
+          event.preventDefault();
+          closeLightbox();
+        });
+
+        dialog.addEventListener('close', cleanupLightbox);
+      })();
+    </script>
+  </body>
+</html>

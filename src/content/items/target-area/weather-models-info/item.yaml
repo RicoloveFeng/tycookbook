@@ -1,0 +1,10 @@
+productId: target-area
+siteId: weather-models-info
+url: https://weather-models.info/latest/himawari-target.html
+notes: 提供 Himawari-9 Band 13 目标区色调强化红外云图（带青色经纬度网格）。
+sections:
+  - ir
+images:
+  - src: ./ir.png
+    section: ir
+    caption: B13 色调强化红外云图，weather-models 的经纬线通常为青绿色

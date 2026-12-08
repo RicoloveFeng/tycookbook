@@ -1,0 +1,6 @@
+productId: dvorak
+siteId: jtwc
+url: https://www.metoc.navy.mil/jtwc/jtwc.html
+notes: JTWC 官方发布 PGTW（报文头 TPPN1x）德沃夏克分析报文。
+sections:
+  - pgtw

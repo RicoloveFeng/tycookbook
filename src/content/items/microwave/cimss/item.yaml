@@ -1,0 +1,10 @@
+productId: microwave
+siteId: cimss
+url: https://tropic.ssec.wisc.edu/real-time/DMINT
+notes: CIMSS D-MINT（Deep-learning Microwave Intensity）基于多传感器微波过境资料的定强分析汇总。
+sections:
+  - dmint
+images:
+  - src: ./dmint.png
+    section: dmint
+    caption: CIMSS D-MINT 分析汇总表（包含 GMI、ATMS、SSMIS 估算气压与 Vmax 百分位区间）

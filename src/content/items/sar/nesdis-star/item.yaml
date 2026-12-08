@@ -1,0 +1,9 @@
+productId: sar
+siteId: nesdis-star
+url: https://www.star.nesdis.noaa.gov/socd/mecb/sar/sarwinds_tropical.php?year=latest
+notes: NOAA NESDIS STAR / SOCD 官方热带气旋 SAR 海面风速产品汇总页。
+images:
+  - src: ./sar.png
+    caption: Sentinel-1A SAR 高分辨率海面风速（m/s 与 kt）及风羽图
+  - src: ./profile.jpg
+    caption: 各象限的详细分析图

@@ -1,0 +1,5 @@
+id: polar
+name: 极轨卫星产品
+parent: satellite
+order: 2
+description: 近地极轨卫星过境获取的高分辨率海面风场（ASCAT、SAR）与微波结构遥感资料，用于精准定强、风圈评估与穿透云层定位。

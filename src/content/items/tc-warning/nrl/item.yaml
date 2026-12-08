@@ -1,0 +1,4 @@
+productId: tc-warning
+siteId: nrl
+url: https://science.nrlmry.navy.mil/geoips/prod_api/tcweb4/active-storms
+notes: 可通过 active-storms JSON 接口提取形如“03C OLANA ...”的活跃热带气旋短报文摘要。

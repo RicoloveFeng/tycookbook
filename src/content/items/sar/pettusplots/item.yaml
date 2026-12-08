@@ -1,0 +1,7 @@
+productId: sar
+siteId: pettusplots
+url: https://pettusplots.com/tropical
+notes: 提供 500 m 高分辨率 SAR 风速图，叠加风羽并标注 SAR 峰值风速。
+images:
+  - src: ./sar.png
+    caption: RCM-3 500 m 分辨率 SAR 风速与风羽图（右上角标注峰值风速）
